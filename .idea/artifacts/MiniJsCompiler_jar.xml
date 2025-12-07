@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="MiniJsCompiler:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/MiniJsCompiler_jar</output-path>
+    <root id="archive" name="MiniJsCompiler.jar">
+      <element id="module-output" name="MiniJsCompiler" />
+    </root>
+  </artifact>
+</component>

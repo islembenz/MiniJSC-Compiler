@@ -142,7 +142,7 @@ public class AnalyseurSyntaxique {
     private void expressionLogique() {
         expressionArithmetique();
         // LogicOpt -> (< | > | ==) ExpressionArithmetique | ϵ
-        if (verifier(TokenType.LESS_THAN) || verifier(TokenType.GREATER_THAN) || verifier(TokenType.EQ_EQ)) {
+        if (verifier(TokenType.LESS_THAN) || verifier(TokenType.GREATER_THAN) || verifier(TokenType.EQ_EQ) || verifier(TokenType.LESS_THAN_EQ)  || verifier(TokenType.GREATER_THAN_EQ)) {
             avancer();
             expressionArithmetique();
         }
@@ -170,14 +170,8 @@ public class AnalyseurSyntaxique {
 
     // Facteur -> IDENTIFICATEUR | NOMBRE | CHAINE | TRUE | FALSE | ( ExpressionArithmetique )
     private void facteur() {
-        if (verifier(TokenType.IDENTIFIER) ||
-                verifier(TokenType.NUMBER)     ||
-                verifier(TokenType.STRING)     ||
-                verifier(TokenType.TRUE)       ||
-                verifier(TokenType.FALSE) ) {
-
+        if (verifier(TokenType.IDENTIFIER) || verifier(TokenType.NUMBER)     || verifier(TokenType.STRING)     || verifier(TokenType.TRUE)       || verifier(TokenType.FALSE) ) {
             avancer();
-
         } else if (verifier(TokenType.LPAREN)) {
             consommer(TokenType.LPAREN, "Attendu '(' pour une expression groupée.");
             expressionArithmetique();

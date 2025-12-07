@@ -17,10 +17,10 @@ public enum TokenType {
     STRING, NUMBER, IDENTIFIER,
 
     //Operateurs aritmethique et ponctuations
-    ASSIGN, SEMICOLON, LPAREN, RPAREN, LBRACE, RBRACE, PLUS, MINUS, STAR, SLASH,
+    ASSIGN, SEMICOLON, LPAREN, RPAREN, LBRACE, RBRACE, PLUS, MINUS, STAR, SLASH,DOT,
 
     //Operateurs logiques et comparaisons
-    EQ_EQ,LESS_THAN, GREATER_THAN,INC,DEC,
+    EQ_EQ,LESS_THAN, GREATER_THAN, INC, DEC, GREATER_THAN_EQ, LESS_THAN_EQ,
 
     //Operateur terner
     QMARK, COLON,

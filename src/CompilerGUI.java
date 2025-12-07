@@ -15,14 +15,9 @@ public class CompilerGUI extends JFrame implements ActionListener {
 
     public CompilerGUI() {
         super("MiniJSC Compiler Interface");
-
-        // --- Configuration de la Fenêtre ---
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 600);
         setLayout(new BorderLayout());
-
-        // --- 1. Zone de Saisie du Code (Nord) ---
-        // Code de test avec une erreur subtile pour démontrer l'affichage des erreurs
         codeInputArea = new JTextArea("let age = 20;\n" +
                 "                let montant_achat = 150.0;\n" +
                 "        var prix_minimum = 100;\n" +
@@ -44,14 +39,12 @@ public class CompilerGUI extends JFrame implements ActionListener {
         inputScrollPane.setBorder(BorderFactory.createTitledBorder("Code Source (MiniJS)"));
         add(inputScrollPane, BorderLayout.CENTER);
 
-        // --- 2. Bouton Compiler (Sud) ---
         compileButton = new JButton("Compiler le Code");
         compileButton.addActionListener(this);
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(compileButton);
         add(buttonPanel, BorderLayout.NORTH);
 
-        // --- 3. Zone de Résultat (Sud) ---
         outputArea = new JTextArea();
         outputArea.setEditable(false);
         outputArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
@@ -73,23 +66,18 @@ public class CompilerGUI extends JFrame implements ActionListener {
     }
 
     private void compile(String sourceCode) {
-        outputArea.setText(""); // Efface les résultats précédents
+        outputArea.setText("");
 
         try {
-            // Ligne 80 : CRÉATION ET INJECTION DE L'ERROR REPORTER
             ErrorReporter reporter = new ErrorReporter();
 
-            // Ligne 81 : Les constructeurs Lexer et Parser prennent maintenant le reporter
             AnalyseurLexical analyseurLexical = new AnalyseurLexical(sourceCode, reporter);
             AnalyseurSyntaxique analyseurSyntaxique = new AnalyseurSyntaxique(analyseurLexical, reporter);
 
-            // Exécution de l'analyse
             boolean success = analyseurSyntaxique.analyser();
 
-            // Ligne 84 : Récupération de la liste des erreurs depuis l'ErrorReporter
             List<String> errors = reporter.getErrorMessages();
 
-            // 4. Affichage du Résultat Final sur l'interface
             if (success) {
                 outputArea.append("************************************************\n");
                 outputArea.append(" COMPILATION RÉUSSIE : AUCUNE ERREUR TROUVÉE.\n");
@@ -98,7 +86,6 @@ public class CompilerGUI extends JFrame implements ActionListener {
                 outputArea.append(" ÉCHEC DE LA COMPILATION : " + errors.size() + " ERREUR(S) TROUVÉE(S).\n");
                 outputArea.append("------------------------------------------------\n");
 
-                // Affichage détaillé de chaque erreur sur l'interface
                 for (int i = 0; i < errors.size(); i++) {
                     outputArea.append(String.format("[%d] %s%n", i + 1, errors.get(i)));
                 }
@@ -108,7 +95,7 @@ public class CompilerGUI extends JFrame implements ActionListener {
         } catch (Exception ex) {
             outputArea.append("--- ERREUR INTERNE DU COMPILATEUR ---\n");
             outputArea.append("Une erreur Java non gérée s'est produite : " + ex.getMessage() + "\n");
-            ex.printStackTrace(); // Utile pour le débogage
+            ex.printStackTrace();
         }
     }
 

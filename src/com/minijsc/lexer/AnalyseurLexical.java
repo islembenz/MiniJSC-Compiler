@@ -78,7 +78,7 @@ public class AnalyseurLexical {
             } else if (c == '/' && regarderProchain() == '/') {
                 avancer();
                 avancer();
-                while (regarder() != '\n' && regarder() != EOF) { // Utilise regarder() au lieu de !estFini()
+                while (regarder() != '\n' && regarder() != EOF) {
                     avancer();
                 }
             } else {
@@ -105,6 +105,7 @@ public class AnalyseurLexical {
             case ';': return new Token(TokenType.SEMICOLON, ";", null, line, startColumn);
             case ':': return new Token(TokenType.COLON, ":", null, line, startColumn);
             case '?': return new Token(TokenType.QMARK, "?", null, line, startColumn);
+            case '.': return new Token(TokenType.DOT, ".", null, line, startColumn);
 
             case '=':
                 if (regarder() == '=') { avancer(); return new Token(TokenType.EQ_EQ, "==", null, line, startColumn); }
@@ -115,15 +116,22 @@ public class AnalyseurLexical {
             case '-':
                 if (regarder() == '-') { avancer(); return new Token(TokenType.DEC, "--", null, line, startColumn); }
                 return new Token(TokenType.MINUS, "-", null, line, startColumn);
-
             case '*': return new Token(TokenType.STAR, "*", null, line, startColumn);
             case '/': return new Token(TokenType.SLASH, "/", null, line, startColumn);
-            case '<': return new Token(TokenType.LESS_THAN, "<", null, line, startColumn);
-            case '>': return new Token(TokenType.GREATER_THAN, ">", null, line, startColumn);
-
+            case '<':
+                if (regarder() == '=') {
+                    avancer();
+                    return new Token(TokenType.LESS_THAN_EQ, "<=", null, line, startColumn);
+                }
+                return new Token(TokenType.LESS_THAN, "<", null, line, startColumn);
+            case '>':
+                if (regarder() == '=') {
+                    avancer();
+                    return new Token(TokenType.GREATER_THAN_EQ, ">=", null, line, startColumn);
+                }
+                return new Token(TokenType.GREATER_THAN, ">", null, line, startColumn);
             case '"':
                 return jetonChaine(startColumn);
-
             default:
                 if (estChiffre(c)) {
                     return jetonNombre(startColumn);
